@@ -121,7 +121,8 @@ class TestInit(TempDirCase):
         self.assertTrue(bridge_dir.is_dir())
         self.assertEqual(list(bridge_dir.iterdir()), [])
         pb = (root / ".collab/playbooks/agent-bridge-playbook.md").read_text(encoding="utf-8")
-        for heading in ("## 1. When to Use a Bridge", "## 4. File Formats", "## 7. Closing a Bridge"):
+        for heading in ("## 1. When to Use a Bridge", "## 4. File Formats", "## 7. Closing a Bridge",
+                        "### Disagreements", "### Review replies"):
             self.assertIn(heading, pb)
         self.assertNotIn("{", pb)
         self.assertIn("## Agent Bridges", (root / ".collab/collab-contract.md").read_text(encoding="utf-8"))
@@ -164,6 +165,13 @@ class TestInit(TempDirCase):
         initialize = initialize.split("\n## ", 1)[0]
         self.assertIn("north-star.md", initialize)
         self.assertIn("`SAVE CHAT`", initialize)
+
+    def test_gitignore_excludes_agent_files(self) -> None:
+        root = new_project(self.tmp, "gi")
+        lines = (root / ".gitignore").read_text(encoding="utf-8").splitlines()
+        for entry in (".collab/", ".claude/", ".codex/", ".gemini/",
+                      "AGENTS.md", "CLAUDE.md", "GEMINI.md"):
+            self.assertIn(entry, lines, entry)
 
     def test_dry_run_writes_nothing(self) -> None:
         scaffy("--name", "dry", "--path", str(self.tmp), "--dry-run")
