@@ -104,7 +104,8 @@ to `.collab/prompts/initial-prompt.md`.)
   skills/                the scaffy skill for Claude, Codex and Gemini
 ```
 
-At the project root: a `.gitignore` (excludes `.collab/` and agent folders), an optional `LICENSE`,
+At the project root: a `.gitignore` (excludes `.collab/`, the agent folders and the `AGENTS.md`,
+`CLAUDE.md` and `GEMINI.md` instruction files), an optional `LICENSE`,
 and optional issue and PR templates for GitHub, GitLab or Azure DevOps.
 
 `.collab/` is gitignored on purpose. Summaries, the board and half-formed ideas are working
