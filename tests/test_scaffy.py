@@ -121,7 +121,8 @@ class TestInit(TempDirCase):
         self.assertTrue(bridge_dir.is_dir())
         self.assertEqual(list(bridge_dir.iterdir()), [])
         pb = (root / ".collab/playbooks/agent-bridge-playbook.md").read_text(encoding="utf-8")
-        for heading in ("## 1. When to Use a Bridge", "## 4. File Formats", "## 7. Closing a Bridge"):
+        for heading in ("## 1. When to Use a Bridge", "## 4. File Formats", "## 7. Closing a Bridge",
+                        "### Disagreements", "### Review replies"):
             self.assertIn(heading, pb)
         self.assertNotIn("{", pb)
         self.assertIn("## Agent Bridges", (root / ".collab/collab-contract.md").read_text(encoding="utf-8"))
