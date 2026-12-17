@@ -4,6 +4,7 @@
 .gemini/
 
 # Agent instruction files (local agent working material — not for version control)
+# Delete these lines if you want to commit them.
 AGENTS.md
 CLAUDE.md
 GEMINI.md

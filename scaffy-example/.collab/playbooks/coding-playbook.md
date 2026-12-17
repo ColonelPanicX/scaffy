@@ -6,7 +6,7 @@ description: General coding standards and best practices — a guiding hand, not
 # Coding Playbook
 
 A reference for how to build software well. This is a starting point — project-level
-conventions in `CLAUDE.md` or `.collab/context.md` take precedence over anything here.
+conventions in `AGENTS.md` or `.collab/context.md` take precedence over anything here.
 
 > Not every project is a code project. Sections marked **[code]** apply only when the
 > project produces runnable software.
