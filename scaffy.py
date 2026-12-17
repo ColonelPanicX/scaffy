@@ -94,6 +94,7 @@ TEMPLATE_FILES: dict[str, str] = {
 .gemini/
 
 # Agent instruction files (local agent working material — not for version control)
+# Delete these lines if you want to commit them.
 AGENTS.md
 CLAUDE.md
 GEMINI.md
@@ -199,7 +200,7 @@ If you want to share `.collab/` contents with someone else, do so out-of-band
 - `prompts/` — Reusable agent prompts and supporting inputs.
   - `initial-prompt.md` — First-session onboarding prompt (paste on first launch).
   - `agent-profile.md` — Fill-in questionnaire for generating agent instruction files.
-  - `agent-md-prompt.md` — Prompt to generate CLAUDE.md / AGENTS.md from the profile.
+  - `agent-md-prompt.md` — Prompt to generate AGENTS.md (with CLAUDE.md / GEMINI.md importing it) from the profile.
 - `skills/` — The scaffy skill for each agent CLI (`claude/`, `codex/`, `gemini/`). Copy the one you
   use to where your CLI loads skills. Add project-specific skills here too.
 - `playbooks/` — How-to guides and the reasoning behind project conventions.
@@ -816,7 +817,7 @@ _Linked issue: —_
 # Agent Profile
 
 _Fill this out before generating your agent instructions file. Free text — write however feels
-natural. Your AI agent will read this to produce a tailored CLAUDE.md, AGENTS.md, or equivalent._
+natural. Your AI agent will read this to produce a tailored AGENTS.md (CLAUDE.md and GEMINI.md import it)._
 
 _See `agent-md-prompt.md` (same directory) for the prompt to paste into your agent when ready._
 
@@ -875,13 +876,18 @@ _Paste this into your AI agent after filling out `agent-profile.md` (same direct
 
 I've filled out `.collab/prompts/agent-profile.md` for this project.
 
-Read it carefully and generate an agent instructions file in the project root.
-Name it appropriately for the agent you are:
+Read it carefully and generate the agent instructions in the project root, as one file that
+every agent shares:
 
-- Claude Code → `CLAUDE.md`
-- OpenAI Codex / ChatGPT → `AGENTS.md`
-- Gemini → `GEMINI.md`
-- Other → use whatever instructions file your agent reads at session start
+- `AGENTS.md`: the instructions themselves. Codex and most other agents read it directly.
+- `CLAUDE.md` and `GEMINI.md`: one line each, `@AGENTS.md`, so Claude Code and Gemini CLI load
+  the same file. Edit `AGENTS.md` only.
+- If any of these files already exist, merge what they say into `AGENTS.md` (ask me about
+  conflicts) and reduce the others to the import line.
+- If your agent reads some other file at session start, make it import or point to `AGENTS.md`.
+
+scaffy's `.gitignore` keeps these files out of git by default. Leave that alone unless I say
+otherwise.
 
 **Guidelines for the file you generate:**
 
@@ -901,7 +907,7 @@ description: General coding standards and best practices — a guiding hand, not
 # Coding Playbook
 
 A reference for how to build software well. This is a starting point — project-level
-conventions in `CLAUDE.md` or `.collab/context.md` take precedence over anything here.
+conventions in `AGENTS.md` or `.collab/context.md` take precedence over anything here.
 
 > Not every project is a code project. Sections marked **[code]** apply only when the
 > project produces runnable software.
@@ -4434,6 +4440,35 @@ USER_OWNED_FILES: frozenset[str] = frozenset({
 UPGRADE_BACKUP_DIR = ".collab/.upgrade-backups"
 
 
+AGENT_IGNORE_ENTRIES: tuple[str, ...] = (
+    ".claude/", ".codex/", ".gemini/", ".collab/", "AGENTS.md", "CLAUDE.md", "GEMINI.md",
+)
+
+
+def missing_agent_ignores(gitignore: Path) -> list[str]:
+    """Return the agent entries an existing .gitignore lacks (empty if it has no file)."""
+    if not gitignore.is_file():
+        return []
+    try:
+        lines = gitignore.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return []
+    present = {line.strip().strip("/") for line in lines}
+    return [e for e in AGENT_IGNORE_ENTRIES if e.strip("/") not in present]
+
+
+def print_gitignore_notice(missing: list[str]) -> None:
+    """Tell the user which agent entries their own .gitignore lacks; never edit it."""
+    if not missing:
+        return
+    print("\nNotice: your .gitignore does not ignore " + ", ".join(missing) + ".")
+    print("  scaffy keeps .collab/ and agent instruction files out of git by default, but it")
+    print("  never edits an existing .gitignore. To match, add these lines to it:")
+    for entry in missing:
+        print(f"    {entry}")
+    print("  Files git already tracks also need `git rm --cached <file>` (the file stays on disk).")
+
+
 def upgrade_scaffold(target_root: Path, force: bool, dry_run: bool) -> None:
     """Upgrade an existing .collab/ scaffold to the latest templates."""
     collab_dir = target_root / ".collab"
@@ -4595,6 +4630,8 @@ def upgrade_scaffold(target_root: Path, force: bool, dry_run: bool) -> None:
         print(f"\nUpgrade complete. {total} item(s) added/updated/migrated.")
         if updated_files:
             print(f"Previous versions saved under {backup_root.relative_to(target_root).as_posix()}/")
+
+    print_gitignore_notice(missing_agent_ignores(target_root / ".gitignore"))
 
 
 # ---------------------------------------------------------------------------
@@ -4819,6 +4856,9 @@ def main() -> None:
             print(f"  {result.stdout.strip()}")
         else:
             print(f"  git init failed: {result.stderr.strip()}")
+
+    if effective_gitignore_dest != gitignore_dest:
+        print_gitignore_notice(missing_agent_ignores(gitignore_dest))
 
     if mode == "existing":
         print(f"""

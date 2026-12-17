@@ -109,7 +109,12 @@ At the project root: a `.gitignore` (excludes `.collab/`, the agent folders and 
 and optional issue and PR templates for GitHub, GitLab or Azure DevOps.
 
 `.collab/` is gitignored on purpose. Summaries, the board and half-formed ideas are working
-material, not repo history.
+material, not repo history. The same goes for the agent folders and the agent instruction files
+(`AGENTS.md`, and `CLAUDE.md` / `GEMINI.md`, which just import it): they describe how your agents
+work, not how the project works. To commit any of them, delete its line from `.gitignore`.
+
+scaffy never edits a `.gitignore` that already exists. When yours lacks any of these entries,
+`scaffy` and `scaffy --upgrade` list the missing lines for you to add.
 
 ---
 
@@ -267,8 +272,9 @@ the reasoning behind all of them. To change mode, edit `governance_mode` in `pro
 Other things in the scaffold worth knowing about:
 
 - **Agent instructions generator:** fill in `.collab/prompts/agent-profile.md`, then paste
-  `.collab/prompts/agent-md-prompt.md` into your agent. It writes a tailored `AGENTS.md`,
-  `CLAUDE.md` or equivalent for your project root.
+  `.collab/prompts/agent-md-prompt.md` into your agent. It writes one tailored `AGENTS.md` in
+  your project root, plus `CLAUDE.md` and `GEMINI.md` that only import it (`@AGENTS.md`), so
+  every agent reads the same instructions.
 - **Coding playbook:** `.collab/playbooks/coding-playbook.md` is a general best-practices
   reference. Trim it to what matters for your project.
 
