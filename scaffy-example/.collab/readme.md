@@ -52,7 +52,7 @@ If you want to share `.collab/` contents with someone else, do so out-of-band
 - `prompts/` — Reusable agent prompts and supporting inputs.
   - `initial-prompt.md` — First-session onboarding prompt (paste on first launch).
   - `agent-profile.md` — Fill-in questionnaire for generating agent instruction files.
-  - `agent-md-prompt.md` — Prompt to generate CLAUDE.md / AGENTS.md from the profile.
+  - `agent-md-prompt.md` — Prompt to generate AGENTS.md (with CLAUDE.md / GEMINI.md importing it) from the profile.
 - `skills/` — The scaffy skill for each agent CLI (`claude/`, `codex/`, `gemini/`). Copy the one you
   use to where your CLI loads skills. Add project-specific skills here too.
 - `playbooks/` — How-to guides and the reasoning behind project conventions.

@@ -1,7 +1,7 @@
 # Agent Profile
 
 _Fill this out before generating your agent instructions file. Free text — write however feels
-natural. Your AI agent will read this to produce a tailored CLAUDE.md, AGENTS.md, or equivalent._
+natural. Your AI agent will read this to produce a tailored AGENTS.md (CLAUDE.md and GEMINI.md import it)._
 
 _See `agent-md-prompt.md` (same directory) for the prompt to paste into your agent when ready._
 

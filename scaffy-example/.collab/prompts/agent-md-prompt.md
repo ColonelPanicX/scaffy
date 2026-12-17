@@ -6,13 +6,18 @@ _Paste this into your AI agent after filling out `agent-profile.md` (same direct
 
 I've filled out `.collab/prompts/agent-profile.md` for this project.
 
-Read it carefully and generate an agent instructions file in the project root.
-Name it appropriately for the agent you are:
+Read it carefully and generate the agent instructions in the project root, as one file that
+every agent shares:
 
-- Claude Code → `CLAUDE.md`
-- OpenAI Codex / ChatGPT → `AGENTS.md`
-- Gemini → `GEMINI.md`
-- Other → use whatever instructions file your agent reads at session start
+- `AGENTS.md`: the instructions themselves. Codex and most other agents read it directly.
+- `CLAUDE.md` and `GEMINI.md`: one line each, `@AGENTS.md`, so Claude Code and Gemini CLI load
+  the same file. Edit `AGENTS.md` only.
+- If any of these files already exist, merge what they say into `AGENTS.md` (ask me about
+  conflicts) and reduce the others to the import line.
+- If your agent reads some other file at session start, make it import or point to `AGENTS.md`.
+
+scaffy's `.gitignore` keeps these files out of git by default. Leave that alone unless I say
+otherwise.
 
 **Guidelines for the file you generate:**
 
