@@ -1,6 +1,6 @@
 # Idea Title
 
-_Started: 11.14.2026_
+_Started: 12.17.2026_
 _Status: drafting_
 
 <!-- Status values: drafting | workshopping | parked | graduated -->
