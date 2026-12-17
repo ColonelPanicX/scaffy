@@ -356,5 +356,6 @@ Tools that pair well with scaffy. None are required.
 
 - **[GSD](https://github.com/gsd-build/gsd-2):** spec-driven system for autonomous multi-phase agent work (research, planning, execution, git) in one pipeline.
 - **[MemPalace](https://github.com/MemPalace/mempalace/tree/main):** local-first AI memory with semantic search; adds queryable long-term recall alongside session summaries.
+- **[Council](https://github.com/chaseai-yt/council):** skill pack that runs Claude Code, Codex and Gemini against each other for second opinions, debates, hand-offs and plan-review-build loops. Where an agent bridge is plain files the user drives, Council runs the other agent's CLI for you.
 - **[Caveman](https://github.com/JuliusBrussee/caveman):** Claude Code skill that compresses agent output with terse, technical language. Pairs well with agent bridges.
 - **[Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f):** pattern for a personal knowledge base an LLM maintains from your source documents.
