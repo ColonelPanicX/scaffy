@@ -59,7 +59,7 @@ except KeyError:
     )
     TZ = timezone.utc
 
-__version__ = "2.0.1"
+__version__ = "2.0.2"
 
 GOVERNANCE_MODES = ("none", "lightweight", "standard", "strict")
 PLATFORM_MODES = ("github", "gitlab", "azure-devops", "none")
