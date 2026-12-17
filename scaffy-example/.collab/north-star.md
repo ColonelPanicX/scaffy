@@ -1,7 +1,7 @@
 # North Star — scaffy-example
 
-_Created: 11.14.2026_
-_Last revised: 11.14.2026_
+_Created: 12.17.2026_
+_Last revised: 12.17.2026_
 _Status: draft_
 
 <!-- Status values: draft | agreed                                                   -->
@@ -40,4 +40,4 @@ _Status: draft_
 
 | Date | Change | Approved by |
 |---|---|---|
-| 11.14.2026 | Created (draft) | — |
+| 12.17.2026 | Created (draft) | — |
