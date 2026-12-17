@@ -173,6 +173,21 @@ class TestInit(TempDirCase):
                       "AGENTS.md", "CLAUDE.md", "GEMINI.md"):
             self.assertIn(entry, lines, entry)
 
+    def test_existing_gitignore_gets_notice_not_edit(self) -> None:
+        root = self.tmp / "existing"
+        root.mkdir()
+        (root / ".gitignore").write_text("node_modules/\n", encoding="utf-8")
+        out = scaffy("--name", "existing", "--path", str(self.tmp)).stdout
+        self.assertIn("Notice: your .gitignore does not ignore .claude/", out)
+        self.assertEqual((root / ".gitignore").read_text(encoding="utf-8"), "node_modules/\n")
+        self.assertIn("AGENTS.md", (root / ".collab/.gitignore.template").read_text(encoding="utf-8"))
+
+    def test_agent_md_prompt_uses_single_agents_md(self) -> None:
+        root = new_project(self.tmp, "amd")
+        prompt = (root / ".collab/prompts/agent-md-prompt.md").read_text(encoding="utf-8")
+        self.assertIn("`@AGENTS.md`", prompt)
+        self.assertIn("Edit `AGENTS.md` only", prompt)
+
     def test_dry_run_writes_nothing(self) -> None:
         scaffy("--name", "dry", "--path", str(self.tmp), "--dry-run")
         self.assertFalse((self.tmp / "dry").exists())
@@ -201,6 +216,18 @@ class TestUpgrade(TempDirCase):
         out = scaffy("--upgrade", "--path", str(root)).stdout
         self.assertEqual(first, snapshot(root))
         self.assertNotIn("add    ", out)
+
+    def test_upgrade_notices_missing_agent_ignores_and_keeps_gitignore(self) -> None:
+        root = new_project(self.tmp)
+        gi = root / ".gitignore"
+        old = "".join(l for l in gi.read_text(encoding="utf-8").splitlines(keepends=True)
+                      if l.strip() not in ("AGENTS.md", "CLAUDE.md", "GEMINI.md"))
+        gi.write_text(old, encoding="utf-8")
+        out = scaffy("--upgrade", "--path", str(root)).stdout
+        self.assertIn("Notice: your .gitignore does not ignore AGENTS.md, CLAUDE.md, GEMINI.md.", out)
+        self.assertEqual(gi.read_text(encoding="utf-8"), old)
+        gi.write_text(old + "/AGENTS.md\nCLAUDE.md\nGEMINI.md\n", encoding="utf-8")
+        self.assertNotIn("Notice: your .gitignore", scaffy("--upgrade", "--path", str(root)).stdout)
 
     def test_upgrade_restores_missing_file_and_dir(self) -> None:
         root = new_project(self.tmp)
