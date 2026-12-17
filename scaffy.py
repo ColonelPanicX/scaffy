@@ -93,6 +93,11 @@ TEMPLATE_FILES: dict[str, str] = {
 .codex/
 .gemini/
 
+# Agent instruction files (local agent working material — not for version control)
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+
 # Collaboration Workspace (internal AI artifacts — not for version control)
 .collab/
 

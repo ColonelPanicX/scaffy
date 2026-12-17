@@ -165,6 +165,13 @@ class TestInit(TempDirCase):
         self.assertIn("north-star.md", initialize)
         self.assertIn("`SAVE CHAT`", initialize)
 
+    def test_gitignore_excludes_agent_files(self) -> None:
+        root = new_project(self.tmp, "gi")
+        lines = (root / ".gitignore").read_text(encoding="utf-8").splitlines()
+        for entry in (".collab/", ".claude/", ".codex/", ".gemini/",
+                      "AGENTS.md", "CLAUDE.md", "GEMINI.md"):
+            self.assertIn(entry, lines, entry)
+
     def test_dry_run_writes_nothing(self) -> None:
         scaffy("--name", "dry", "--path", str(self.tmp), "--dry-run")
         self.assertFalse((self.tmp / "dry").exists())
